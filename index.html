@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanel Luxury Brand</title>
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Brand Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>CHANEL</h1>
+            <p>FASHION • BEAUTY • LUXURY</p>
+            <span>Elegance is timeless</span>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Form Section -->
+        <section class="form-section">
+            <h2>Manage Your Collection</h2>
+            <p class="subtitle">Add your luxury brand products</p>
+
+            <form id="brandForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Brand Name</label>
+                        <input type="text" id="brandName"
+                            placeholder="Enter brand name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="brandCategory" required>
+                            <option value="">Select Category</option>
+                            <option>Perfume</option>
+                            <option>Handbags</option>
+                            <option>Fashion</option>
+                            <option>Watches</option>
+                            <option>Cosmetics</option>
+                            <option>Shoes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" id="brandPrice"
+                            placeholder="Enter price" min="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Brand Image URL</label>
+                        <input type="url" id="brandImage"
+                            placeholder="Paste image URL" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Description</label>
+                        <textarea id="brandDescription"
+                            placeholder="Enter product description"
+                            required></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" id="addBtn">Add Brand</button>
+                    <button type="button" id="updateBtn" class="update-btn">
+                        Update Brand
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Collection Section -->
+        <section class="collection-section">
+
+            <div class="collection-header">
+                <div>
+                    <h2>Our Luxury Collection</h2>
+                    <p>Discover timeless elegance</p>
+                </div>
+
+                <input type="search" id="searchControl"
+                    placeholder="Search brand...">
+            </div>
+
+            <div id="brandContainer" class="brand-container"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>CHANEL</h2>
+        <p>Luxury is an attitude.</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/app.js"></script>
+
+</body>
+</html>

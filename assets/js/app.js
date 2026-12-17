@@ -1,0 +1,107 @@
+const cl = console.log;
+const brandForm = document.getElementById("brandForm");
+const brandNameControl = document.getElementById("brandName");
+const brandCategoryControl = document.getElementById("brandCategory");
+const brandPriceControl = document.getElementById("brandPrice");
+const brandImageControl = document.getElementById("brandImage");
+const brandDescriptionControl = document.getElementById("brandDescription");
+const addBtn = document.getElementById("addBtn");
+const updateBtn = document.getElementById("updateBtn");
+const brandContainer = document.getElementById("brandContainer");
+const searchControl = document.getElementById("searchControl");
+
+let brandArr = [
+    {
+        brandId: "101",
+        brandName: "Chanel No. 5",
+        category: "Perfume",
+        price: 12500,
+        image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=600",
+        description: "An elegant fragrance for timeless luxury."
+    },
+    {
+        brandId: "102",
+        brandName: "Classic Handbag",
+        category: "Handbags",
+        price: 25000,
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVB6tTbeBgkqhEH4lh-8iRh41K51gDJoE5ZglS74G9OEFKkctPQw4vjac&s=10",
+        description: "A sophisticated handbag with classic styling."
+    },
+    {
+        brandId: "103",
+        brandName: "Luxury Fashion",
+        category: "Fashion",
+        price: 18000,
+        image: "https://media.istockphoto.com/id/846288780/photo/beautiful-woman-walking-at-sunlight.jpg?s=612x612&w=0&k=20&c=TjnMWHikSYbsJXXE1OlEx5Ps3Bv6FeqHcDKRnITfte0=",
+        description: "Elegant fashion for every special occasion."
+    }
+];
+
+if (localStorage.getItem("brandArr")) {
+    brandArr = JSON.parse(localStorage.getItem("brandArr"));
+}
+else {
+    localStorage.setItem("brandArr", JSON.stringify(brandArr));
+}
+
+// Save Data
+const saveData = () => {
+    localStorage.setItem("brandArr", JSON.stringify(brandArr));
+};
+
+
+// Read Functionality
+
+function createBrand  (arr)  {
+
+    brandContainer.innerHTML = "";
+
+    if (arr.length === 0) {
+        brandContainer.innerHTML =
+            `<p class="empty-message">No brands found!</p>`;
+        return;
+    }
+
+    arr.forEach((brand) => {
+
+        brandContainer.innerHTML += `
+            <div class="brand-card">
+
+                <img src="${brand.image}" alt="Brand Image"
+                onerror="this.src='https://placehold.co/600x400?text=Brand+Image'">
+
+                <div class="brand-info">
+
+                    <h3>${escapeHTML(brand.brandName)}</h3>
+
+                    <p class="category">
+                        ${escapeHTML(brand.category)}
+                    </p>
+
+                    <p class="price">₹${brand.price}</p>
+
+                    <p class="description">
+                        ${escapeHTML(brand.description)}
+                    </p>
+
+                    <div class="card-buttons">
+
+                        <button class="edit-btn"
+                        onclick="onEdit('${brand.brandId}')">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn"
+                        onclick="onRemove('${brand.brandId}')">
+                            Delete
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        `;
+    });
+};
+
+
