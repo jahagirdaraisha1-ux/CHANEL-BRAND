@@ -104,4 +104,25 @@ function createBrand  (arr)  {
     });
 };
 
+// Remove functionality
+function onRemove(ele){
+    let getconfirm = confirm('Are you sure?')
+    if(getconfirm){
+        let Remove_Id=ele.getAttribute('data-id')
+        let RemoveIndex=brandArr.findIndex(b=>{
+            b.brandId == Remove_Id
+            brandArr.splice(RemoveIndex,1)
+            console.log(brandArr)
+            localStorage.setItem('brandArr',JSON.stringify(brandArr))
+            createBrand(brandArr)
 
+        })
+        swal.fire({
+            title:`Item removed successfully`,
+            icon:`success`,
+            timer:2000
+        })
+    }
+
+
+}
