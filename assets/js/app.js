@@ -72,16 +72,16 @@ function createBrand  (arr)  {
 
                 <div class="brand-info">
 
-                    <h3>${escapeHTML(brand.brandName)}</h3>
+                   <h3>${brand.brandName}</h3>
 
                     <p class="category">
-                        ${escapeHTML(brand.category)}
+                        ${brand.category}
                     </p>
 
                     <p class="price">₹${brand.price}</p>
 
                     <p class="description">
-                        ${escapeHTML(brand.description)}
+                        ${brand.description}
                     </p>
 
                     <div class="card-buttons">
@@ -104,4 +104,38 @@ function createBrand  (arr)  {
     });
 };
 
+createBrand(brandArr);
 
+// Add functionality
+
+function onbrandAdd(eve){
+
+    eve.preventDefault();
+
+    let brandObj = {
+
+        brandName: brandNameControl.value,
+
+        category: brandCategoryControl.value,
+
+        price: Number(brandPriceControl.value),
+        
+        image: brandImageControl.value,
+
+        description: brandDescriptionControl.value,
+
+        brandId: crypto.randomUUID()
+    };
+    
+    brandArr.push(brandObj);
+
+    localStorage.setItem("brandArr",JSON.stringify(brandArr));
+
+    createBrand(brandArr);
+
+    brandForm.reset();
+
+    Swal.fire("Brand added successfully!", "success");
+}
+
+brandForm.addEventListener('submit',onbrandAdd)
