@@ -104,4 +104,22 @@ function createBrand  (arr)  {
     });
 };
 
+// Edit Functionality
+
+let editId;
+
+function onEdit(id) {
+    editId = id;
+
+    let getObj = brandArr.find(brand => brand.brandId === id);
+
+    brandNameControl.value = getObj.brandName;
+    brandCategoryControl.value = getObj.category;
+    brandPriceControl.value = getObj.price;
+    brandImageControl.value = getObj.image;
+    brandDescriptionControl.value = getObj.description;
+
+    addBtn.classList.add("d-none");
+    updateBtn.classList.remove("d-none");
+}
 
