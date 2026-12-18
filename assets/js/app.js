@@ -104,4 +104,40 @@ function createBrand  (arr)  {
     });
 };
 
+//update functionality
 
+function onUpdate() {
+
+    let updateObj = {
+        brandId: editId,
+        brandName: brandNameControl.value,
+        category: brandCategoryControl.value,
+        price: brandPriceControl.value,
+        image: brandImageControl.value,
+        description: brandDescriptionControl.value
+    };
+
+    let getIndex = brandArr.findIndex(brand => {
+        return brand.brandId === editId;
+    });
+
+    brandArr[getIndex] = updateObj;
+
+    brandForm.reset();
+
+    localStorage.setItem("brandArr", JSON.stringify(brandArr));
+
+    createBrand(brandArr);
+
+    addBtn.classList.remove("d-none");
+    updateBtn.classList.add("d-none");
+
+    Swal.fire({
+        title: "Brand updated successfully!",
+        icon: "success",
+        timer: 3000
+    });
+
+}
+
+updateBtn.addEventListener("click", onUpdate);
