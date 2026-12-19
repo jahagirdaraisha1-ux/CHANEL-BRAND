@@ -103,29 +103,7 @@ function createBrand  (arr)  {
         `;
     });
 };
-
-
 createBrand(brandArr);
-
-// Edit Functionality
-
-let editId;
-
-function onEdit(id) {
-    editId = id;
-
-    let getObj = brandArr.find(brand => brand.brandId === id);
-
-    brandNameControl.value = getObj.brandName;
-    brandCategoryControl.value = getObj.category;
-    brandPriceControl.value = getObj.price;
-    brandImageControl.value = getObj.image;
-    brandDescriptionControl.value = getObj.description;
-
-    addBtn.classList.add("d-none");
-    updateBtn.classList.remove("d-none");
-}
-
 
 // Add functionality
 
@@ -159,8 +137,64 @@ function onbrandAdd(eve){
     Swal.fire("Brand added successfully!", "success");
 }
 
-brandForm.addEventListener('submit',onbrandAdd)
+
+// Edit Functionality
+
+let editId;
+
+function onEdit(id) {
+    editId = id;
+
+    let getObj = brandArr.find(brand => brand.brandId === id);
+
+    brandNameControl.value = getObj.brandName;
+    brandCategoryControl.value = getObj.category;
+    brandPriceControl.value = getObj.price;
+    brandImageControl.value = getObj.image;
+    brandDescriptionControl.value = getObj.description;
+
+    addBtn.classList.add("d-none");
+    updateBtn.classList.remove("d-none");
+}
+
+// Update Functionality
+
+function onUpdate() {
+
+    let updateObj = {
+        brandId: editId,
+        brandName: brandNameControl.value,
+        category: brandCategoryControl.value,
+        price: brandPriceControl.value,
+        image: brandImageControl.value,
+        description: brandDescriptionControl.value
+    };
+
+    let getIndex = brandArr.findIndex(brand => {
+        return brand.brandId === editId;
+    });
+
+    brandArr[getIndex] = updateObj;
+
+    brandForm.reset();
+
+    localStorage.setItem("brandArr", JSON.stringify(brandArr));
+
+    createBrand(brandArr);
+
+    addBtn.classList.remove("d-none");
+    updateBtn.classList.add("d-none");
+
+    Swal.fire({
+        title: "Brand updated successfully!",
+        icon: "success",
+        timer: 3000
+    });
+
+}
+
 // Remove functionality
+
 function onRemove(ele){
     let getconfirm = confirm('Are you sure?')
     if(getconfirm){
@@ -180,5 +214,7 @@ function onRemove(ele){
         })
     }
 
-
 }
+
+updateBtn.addEventListener("click", onUpdate);
+brandForm.addEventListener('submit',onbrandAdd)
