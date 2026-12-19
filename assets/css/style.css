@@ -308,4 +308,6 @@ footer p {
         padding: 20px;
     }
 }
-
+.d-none {
+    display: none !important;
+}

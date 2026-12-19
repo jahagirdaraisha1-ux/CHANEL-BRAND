@@ -145,7 +145,9 @@ let editId;
 function onEdit(id) {
     editId = id;
 
-    let getObj = brandArr.find(brand => brand.brandId === id);
+    let getObj = brandArr.find(brand => {
+        return brand.brandId === id;
+    });
 
     brandNameControl.value = getObj.brandName;
     brandCategoryControl.value = getObj.category;
@@ -165,7 +167,7 @@ function onUpdate() {
         brandId: editId,
         brandName: brandNameControl.value,
         category: brandCategoryControl.value,
-        price: brandPriceControl.value,
+        price: Number(brandPriceControl.value),
         image: brandImageControl.value,
         description: brandDescriptionControl.value
     };
@@ -195,18 +197,20 @@ function onUpdate() {
 
 // Remove functionality
 
-function onRemove(ele){
+function onRemove(id){
     let getconfirm = confirm('Are you sure?')
     if(getconfirm){
-        let Remove_Id=ele.getAttribute('data-id')
-        let RemoveIndex=brandArr.findIndex(b=>{
-            b.brandId == Remove_Id
+        
+        let RemoveIndex=brandArr.findIndex(brand => {
+           return brand.brandId === id;
+        });
             brandArr.splice(RemoveIndex,1)
-            console.log(brandArr)
-            localStorage.setItem('brandArr',JSON.stringify(brandArr))
+            
+            localStorage.setItem('brandArr',JSON.stringify(brandArr));
+
             createBrand(brandArr)
 
-        })
+        
         swal.fire({
             title:`Item removed successfully`,
             icon:`success`,
